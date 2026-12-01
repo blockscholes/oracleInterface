@@ -3,6 +3,7 @@
   "version": "1.3.2",
   "scripts": {
     "build": "hardhat compile",
+    "test": "hardhat test",
     "format": "prettier --write .",
     "format-check": "prettier --check .",
     "lint": "hardhat check",
