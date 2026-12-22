@@ -27,6 +27,7 @@ library ConstantsBS {
     uint8 internal constant BASE_ASSET_ETH = 2;
     uint8 internal constant BASE_ASSET_SPY = 3;
     uint8 internal constant BASE_ASSET_IBIT = 4;
+    // 5-7 are used by other assets in the oracle config
     uint8 internal constant BASE_ASSET_BTCHASH = 8;
 
     uint8 internal constant QUOTE_ASSET_USD = 1;
