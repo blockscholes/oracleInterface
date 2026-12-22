@@ -50,6 +50,12 @@ uint32 FEED_ID_OPTION_MARK_PRICE
 uint32 FEED_ID_SPOT_EQUITY
 ```
 
+### FEED_ID_HASHPRICE
+
+```solidity
+uint32 FEED_ID_HASHPRICE
+```
+
 ### EXPIRY_TYPE_TIMESTAMP
 
 ```solidity
@@ -110,6 +116,24 @@ uint8 BASE_ASSET_SPY
 uint8 BASE_ASSET_IBIT
 ```
 
+### BASE_ASSET_BTCHASH
+
+```solidity
+uint8 BASE_ASSET_BTCHASH
+```
+
+### QUOTE_ASSET_USD
+
+```solidity
+uint8 QUOTE_ASSET_USD
+```
+
+### QUOTE_ASSET_BTC
+
+```solidity
+uint8 QUOTE_ASSET_BTC
+```
+
 ### OPTION_TYPE_CALL
 
 ```solidity
@@ -162,6 +186,18 @@ uint8 SVI_PARAM_M
 
 ```solidity
 uint8 SVI_PARAM_SIGMA
+```
+
+### HASHPRICE_TYPE_FIXING
+
+```solidity
+uint8 HASHPRICE_TYPE_FIXING
+```
+
+### HASHPRICE_TYPE_MEAN
+
+```solidity
+uint8 HASHPRICE_TYPE_MEAN
 ```
 
 ## IFeedProviderBS
@@ -235,6 +271,19 @@ The feed parameters for the option price and SVI feeds -
 struct OptionParameters {
   int64 expiry;
   int64 ivLevelValue;
+}
+```
+
+### HashpriceParameters
+
+The feed parameters for the hashprice feed - these should be
+        abi encoded and passed in as the "other" feed parameters.
+
+_lookback is the window in seconds over which the mean is taken_
+
+```solidity
+struct HashpriceParameters {
+  int64 lookback;
 }
 ```
 
