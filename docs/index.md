@@ -32,6 +32,12 @@ uint32 FEED_ID_INTEREST_RATE
 uint32 FEED_ID_SETTLEMENT_PRICE
 ```
 
+### FEED_ID_DOMESTIC_RATE
+
+```solidity
+uint32 FEED_ID_DOMESTIC_RATE
+```
+
 ### FEED_ID_IMPLIED_VOLATILITY
 
 ```solidity
@@ -114,6 +120,24 @@ uint8 BASE_ASSET_SPY
 
 ```solidity
 uint8 BASE_ASSET_IBIT
+```
+
+### BASE_ASSET_QQQ
+
+```solidity
+uint8 BASE_ASSET_QQQ
+```
+
+### BASE_ASSET_USDT
+
+```solidity
+uint8 BASE_ASSET_USDT
+```
+
+### BASE_ASSET_USDC
+
+```solidity
+uint8 BASE_ASSET_USDC
 ```
 
 ### BASE_ASSET_BTCHASH

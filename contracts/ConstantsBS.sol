@@ -9,6 +9,7 @@ library ConstantsBS {
     uint32 internal constant FEED_ID_SPOT = 3;
     uint32 internal constant FEED_ID_INTEREST_RATE = 4;
     uint32 internal constant FEED_ID_SETTLEMENT_PRICE = 5;
+    uint32 internal constant FEED_ID_DOMESTIC_RATE = 6;
     uint32 internal constant FEED_ID_IMPLIED_VOLATILITY = 7;
     uint32 internal constant FEED_ID_OPTION_MARK_PRICE = 8;
     uint32 internal constant FEED_ID_SPOT_EQUITY = 9;
@@ -27,7 +28,9 @@ library ConstantsBS {
     uint8 internal constant BASE_ASSET_ETH = 2;
     uint8 internal constant BASE_ASSET_SPY = 3;
     uint8 internal constant BASE_ASSET_IBIT = 4;
-    // 5-7 are used by other assets in the oracle config
+    uint8 internal constant BASE_ASSET_QQQ = 5;
+    uint8 internal constant BASE_ASSET_USDT = 6;
+    uint8 internal constant BASE_ASSET_USDC = 7;
     uint8 internal constant BASE_ASSET_BTCHASH = 8;
 
     uint8 internal constant QUOTE_ASSET_USD = 1;
