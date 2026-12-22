@@ -279,8 +279,10 @@ struct OptionParameters {
 The feed parameters for the hashprice feed - these should be
         abi encoded and passed in as the "other" feed parameters.
 
-_lookback is the mean's window in raw, unscaled seconds (> 0);
-     use 0 for HASHPRICE_TYPE_FIXING feeds._
+_Always encode this struct, including for fixing feeds; an empty
+     "other" is a different feed. lookback is 0 for
+     HASHPRICE_TYPE_FIXING and the mean's window in raw, unscaled
+     seconds (> 0) for HASHPRICE_TYPE_MEAN._
 
 ```solidity
 struct HashpriceParameters {

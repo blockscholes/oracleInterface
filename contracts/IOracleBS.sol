@@ -21,8 +21,10 @@ interface IOracleBS is IFeedProviderBS {
     /**
      * @notice The feed parameters for the hashprice feed - these should be
      *         abi encoded and passed in as the "other" feed parameters.
-     * @dev lookback is the mean's window in raw, unscaled seconds (> 0);
-     *      use 0 for HASHPRICE_TYPE_FIXING feeds.
+     * @dev Always encode this struct, including for fixing feeds; an empty
+     *      "other" is a different feed. lookback is 0 for
+     *      HASHPRICE_TYPE_FIXING and the mean's window in raw, unscaled
+     *      seconds (> 0) for HASHPRICE_TYPE_MEAN.
      */
     struct HashpriceParameters {
         int64 lookback;
