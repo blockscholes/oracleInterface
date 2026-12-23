@@ -24,7 +24,8 @@ interface IOracleBS is IFeedProviderBS {
      *         parameters.
      * @dev The value is the mean over [start, expiry); start and expiry are
      *      unix seconds scaled by the chain's decimals. Enumerable parameters
-     *      are, in order: ExpiryType, Exchange, QuoteAsset, BaseAsset.
+     *      are, in order: ExpiryType, Exchange, QuoteAsset, BaseAsset. Values
+     *      read before expiry are provisional.
      */
     struct SettlementParameters {
         int64 start;

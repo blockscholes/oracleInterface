@@ -288,7 +288,8 @@ The feed parameters for the settlement price feed - these
 
 _The value is the mean over [start, expiry); start and expiry are
      unix seconds scaled by the chain's decimals. Enumerable parameters
-     are, in order: ExpiryType, Exchange, QuoteAsset, BaseAsset._
+     are, in order: ExpiryType, Exchange, QuoteAsset, BaseAsset. Values
+     read before expiry are provisional._
 
 ```solidity
 struct SettlementParameters {
