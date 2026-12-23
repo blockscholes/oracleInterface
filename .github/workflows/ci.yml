@@ -2,21 +2,12 @@ name: Solidity CI
 
 on:
   workflow_dispatch:
-    inputs:
-      runner_type:
-        description: "Runner type: 'self-hosted' (default) or 'github-hosted'"
-        required: false
-        type: choice
-        default: self-hosted
-        options:
-          - self-hosted
-          - github-hosted
   push:
 
 jobs:
   build:
 
-    runs-on: ${{ fromJson((github.event.inputs.runner_type || 'self-hosted') == 'self-hosted' && '["self-hosted","ARM64"]' || '["arm-runner"]') }}
+    runs-on: ubuntu-latest
 
     strategy:
       matrix:

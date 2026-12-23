@@ -18,6 +18,20 @@ interface IOracleBS is IFeedProviderBS {
         int64 ivLevelValue;
     }
 
+    /**
+     * @notice The feed parameters for the settlement price feed - these
+     *         should be abi encoded and passed in as the "other" feed
+     *         parameters.
+     * @dev The value is the mean over [start, expiry); start and expiry are
+     *      unix seconds scaled by the chain's decimals. Enumerable parameters
+     *      are, in order: ExpiryType, Exchange, QuoteAsset, BaseAsset. Values
+     *      read before expiry are provisional.
+     */
+    struct SettlementParameters {
+        int64 start;
+        int64 expiry;
+    }
+
     // Custom Errors
 
     /**

@@ -32,6 +32,12 @@ uint32 FEED_ID_INTEREST_RATE
 uint32 FEED_ID_SETTLEMENT_PRICE
 ```
 
+### FEED_ID_DOMESTIC_RATE
+
+```solidity
+uint32 FEED_ID_DOMESTIC_RATE
+```
+
 ### FEED_ID_IMPLIED_VOLATILITY
 
 ```solidity
@@ -108,6 +114,42 @@ uint8 BASE_ASSET_SPY
 
 ```solidity
 uint8 BASE_ASSET_IBIT
+```
+
+### BASE_ASSET_QQQ
+
+```solidity
+uint8 BASE_ASSET_QQQ
+```
+
+### BASE_ASSET_USDT
+
+```solidity
+uint8 BASE_ASSET_USDT
+```
+
+### BASE_ASSET_USDC
+
+```solidity
+uint8 BASE_ASSET_USDC
+```
+
+### BASE_ASSET_BTCHASH
+
+```solidity
+uint8 BASE_ASSET_BTCHASH
+```
+
+### QUOTE_ASSET_USD
+
+```solidity
+uint8 QUOTE_ASSET_USD
+```
+
+### QUOTE_ASSET_BTC
+
+```solidity
+uint8 QUOTE_ASSET_BTC
 ```
 
 ### OPTION_TYPE_CALL
@@ -235,6 +277,24 @@ The feed parameters for the option price and SVI feeds -
 struct OptionParameters {
   int64 expiry;
   int64 ivLevelValue;
+}
+```
+
+### SettlementParameters
+
+The feed parameters for the settlement price feed - these
+        should be abi encoded and passed in as the "other" feed
+        parameters.
+
+_The value is the mean over [start, expiry); start and expiry are
+     unix seconds scaled by the chain's decimals. Enumerable parameters
+     are, in order: ExpiryType, Exchange, QuoteAsset, BaseAsset. Values
+     read before expiry are provisional._
+
+```solidity
+struct SettlementParameters {
+  int64 start;
+  int64 expiry;
 }
 ```
 
