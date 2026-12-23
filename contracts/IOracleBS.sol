@@ -23,8 +23,8 @@ interface IOracleBS is IFeedProviderBS {
      *         should be abi encoded and passed in as the "other" feed
      *         parameters.
      * @dev The value is the mean over [start, expiry); start and expiry are
-     *      raw, unscaled unix seconds. Enumerable parameters are, in order:
-     *      ExpiryType, Exchange, QuoteAsset, BaseAsset.
+     *      unix seconds scaled by the chain's decimals. Enumerable parameters
+     *      are, in order: ExpiryType, Exchange, QuoteAsset, BaseAsset.
      */
     struct SettlementParameters {
         int64 start;
