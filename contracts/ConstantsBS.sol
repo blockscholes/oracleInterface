@@ -13,7 +13,6 @@ library ConstantsBS {
     uint32 internal constant FEED_ID_IMPLIED_VOLATILITY = 7;
     uint32 internal constant FEED_ID_OPTION_MARK_PRICE = 8;
     uint32 internal constant FEED_ID_SPOT_EQUITY = 9;
-    uint32 internal constant FEED_ID_HASHPRICE = 10;
 
     // Enumerable Parameters
     uint8 internal constant EXPIRY_TYPE_TIMESTAMP = 0;
@@ -47,7 +46,4 @@ library ConstantsBS {
     uint8 internal constant SVI_PARAM_RHO = 2;
     uint8 internal constant SVI_PARAM_M = 3;
     uint8 internal constant SVI_PARAM_SIGMA = 4;
-
-    uint8 internal constant HASHPRICE_TYPE_FIXING = 0;
-    uint8 internal constant HASHPRICE_TYPE_MEAN = 1;
 }

@@ -19,15 +19,16 @@ interface IOracleBS is IFeedProviderBS {
     }
 
     /**
-     * @notice The feed parameters for the hashprice feed - these should be
-     *         abi encoded and passed in as the "other" feed parameters.
-     * @dev Always encode this struct, including for fixing feeds; an empty
-     *      "other" is a different feed. lookback is 0 for
-     *      HASHPRICE_TYPE_FIXING and the mean's window in raw, unscaled
-     *      seconds (> 0) for HASHPRICE_TYPE_MEAN.
+     * @notice The feed parameters for the settlement price feed - these
+     *         should be abi encoded and passed in as the "other" feed
+     *         parameters.
+     * @dev The value is the mean over [start, expiry); start and expiry are
+     *      raw, unscaled unix seconds. Enumerable parameters are, in order:
+     *      ExpiryType, Exchange, QuoteAsset, BaseAsset.
      */
-    struct HashpriceParameters {
-        int64 lookback;
+    struct SettlementParameters {
+        int64 start;
+        int64 expiry;
     }
 
     // Custom Errors

@@ -56,12 +56,6 @@ uint32 FEED_ID_OPTION_MARK_PRICE
 uint32 FEED_ID_SPOT_EQUITY
 ```
 
-### FEED_ID_HASHPRICE
-
-```solidity
-uint32 FEED_ID_HASHPRICE
-```
-
 ### EXPIRY_TYPE_TIMESTAMP
 
 ```solidity
@@ -212,18 +206,6 @@ uint8 SVI_PARAM_M
 uint8 SVI_PARAM_SIGMA
 ```
 
-### HASHPRICE_TYPE_FIXING
-
-```solidity
-uint8 HASHPRICE_TYPE_FIXING
-```
-
-### HASHPRICE_TYPE_MEAN
-
-```solidity
-uint8 HASHPRICE_TYPE_MEAN
-```
-
 ## IFeedProviderBS
 
 _common interface for feed providers to implement_
@@ -298,19 +280,20 @@ struct OptionParameters {
 }
 ```
 
-### HashpriceParameters
+### SettlementParameters
 
-The feed parameters for the hashprice feed - these should be
-        abi encoded and passed in as the "other" feed parameters.
+The feed parameters for the settlement price feed - these
+        should be abi encoded and passed in as the "other" feed
+        parameters.
 
-_Always encode this struct, including for fixing feeds; an empty
-     "other" is a different feed. lookback is 0 for
-     HASHPRICE_TYPE_FIXING and the mean's window in raw, unscaled
-     seconds (> 0) for HASHPRICE_TYPE_MEAN._
+_The value is the mean over [start, expiry); start and expiry are
+     raw, unscaled unix seconds. Enumerable parameters are, in order:
+     ExpiryType, Exchange, QuoteAsset, BaseAsset._
 
 ```solidity
-struct HashpriceParameters {
-  int64 lookback;
+struct SettlementParameters {
+  int64 start;
+  int64 expiry;
 }
 ```
 
